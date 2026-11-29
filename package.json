@@ -1,0 +1,7 @@
+{
+  "name": "filipino-film-survivor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build:database": "node scripts/build-database.mjs" }
+}
