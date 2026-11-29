@@ -4,34 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
-  <meta name="description" content="A Filipino cinema cast-guessing survival game.">
-  <title>Filipino Film Survivor</title>
+  <meta name="description" content="HulaWho? — Guess a cast member from Filipino films.">
+  <title>HulaWho? — Filipino Film Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="wordmark" href="./" aria-label="Filipino Film Survivor home"><span class="wordmark-mark">FF</span><span>FILIPINO FILM <b>SURVIVOR</b></span></a>
-      <div class="topbar-right"><span class="live-dot"></span><span>THE ULTIMATE CAST CHALLENGE</span></div>
-    </header>
-
+  <div class="site-shell home-minimal">
     <main>
       <section id="introScreen" class="intro-screen">
         <div class="intro-copy">
-          <p class="eyebrow">PHILIPPINE CINEMA • THE CAST CHALLENGE</p>
-          <h1>HOW WELL DO<br>YOU KNOW<br><em>FILIPINO FILMS?</em></h1>
           <p class="intro-description">One film. One cast member. Ten seconds. Keep going until you collect three strikes.</p>
-          <button id="startButton" class="button button-primary button-large">START SURVIVING <span>→</span></button>
+          <button id="startButton" class="button button-primary button-large">START SURVIVING</button>
           <p class="small-note">No time to hesitate. Trust your movie knowledge.</p>
         </div>
         <div class="intro-art" aria-hidden="true">
-          <div class="poster-stack poster-back">PH<br><small>CINEMA</small></div>
-          <div class="poster-stack poster-front"><span>FFS</span><strong>NAME<br>THE<br>CAST.</strong><small>THE GAME STARTS NOW</small></div>
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="intro-stamp">3<br><small>STRIKES<br>YOU'RE OUT</small></div>
+          <div class="orbit"></div><div class="orbit orbit-two"></div>
+          <div class="poster-stack poster-back"><small>FILIPINO FILM</small><strong>?</strong></div>
+          <div class="poster-stack poster-front"><small>THE GAME STARTS NOW</small><strong>HULA<br>WHO?</strong></div>
+          <div class="intro-stamp"><small>3 STRIKES<br>YOU'RE OUT</small></div>
         </div>
         <div class="rules-strip">
           <div><strong>01</strong><span>IDENTIFY A CAST MEMBER</span></div>
@@ -76,7 +69,7 @@
       </section>
 
       <section id="gameOverScreen" class="game-over hidden">
-        <p class="eyebrow">THAT'S A WRAP</p>
+        <p class="eyebrow">GAME OVER</p>
         <h2>THREE STRIKES.<br><em>GAME OVER.</em></h2>
         <div class="final-score"><span>YOUR FINAL SCORE</span><strong id="finalScore">0</strong></div>
         <div class="results-grid"><div><span>FILMS SURVIVED</span><strong id="finalRounds">0</strong></div><div><span>PERSONAL BEST</span><strong id="bestScore">0</strong></div></div>
@@ -84,8 +77,6 @@
         <button id="homeButton" class="text-button home-button">BACK TO HOME</button>
       </section>
     </main>
-
-    <footer class="site-footer"><span>FILIPINO FILM SURVIVOR</span><span>MADE FOR THE LOVE OF PHILIPPINE CINEMA</span></footer>
   </div>
   <script src="script.js"></script>
 </body>
