@@ -6,13 +6,12 @@
   const MULTIPLIER_FLOOR = 1.0;
   const MULTIPLIER_STEP_SECONDS = 1;
   const BEST_KEY = 'ffs-best-score-v1';
-  const FALLBACK_POSTER = 'assets/default-poster.svg';
 
   const $ = (id) => document.getElementById(id);
   const screens = { intro: $('introScreen'), game: $('gameScreen'), over: $('gameOverScreen') };
   const ui = {
     start: $('startButton'), quit: $('quitButton'), again: $('playAgainButton'), home: $('homeButton'), pass: $('passButton'),
-    score: $('scoreValue'), rounds: $('roundValue'), strikes: $('strikeIcons'), poster: $('filmPoster'),
+    score: $('scoreValue'), rounds: $('roundValue'), strikes: $('strikeIcons'),
     type: $('filmType'), year: $('filmYear'), origin: $('filmOrigin'), title: $('filmTitle'),
     input: $('castInput'), suggestions: $('suggestions'), form: $('answerForm'), submit: $('submitButton'),
     feedback: $('feedback'), timer: $('timerValue'), timerBar: $('timerBar'), multiplier: $('multiplierValue'),
@@ -36,6 +35,7 @@
 
   function showScreen(name) {
     Object.entries(screens).forEach(([key, el]) => el.classList.toggle('hidden', key !== name));
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
   function normalize(value) {
     return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -150,8 +150,6 @@
     ui.input.disabled = false;
     ui.submit.disabled = true;
     ui.pass.disabled = false;
-    ui.poster.src = currentFilm.poster || FALLBACK_POSTER;
-    ui.poster.onerror = () => { ui.poster.onerror = null; ui.poster.src = FALLBACK_POSTER; };
     ui.type.textContent = currentFilm.type === 'tv' ? 'TV' : currentFilm.type === 'tv_movie' ? 'TV MOVIE' : 'FILM';
     ui.year.textContent = currentFilm.year || 'YEAR UNKNOWN';
     ui.origin.textContent = 'PHILIPPINES';
