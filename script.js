@@ -1,4 +1,3 @@
-
 (() => {
   'use strict';
 
@@ -50,10 +49,12 @@
   let allCast = [];
   let pool = [];
   let currentFilm = null;
+
   let score = 0;
   let rounds = 0;
   let strikes = 0;
   let remaining = GAME_SECONDS;
+
   let timerId = null;
   let deadline = 0;
   let selectedCast = null;
@@ -152,6 +153,7 @@
 
     const small = document.createElement('small');
     small.textContent = `${points} PTS`;
+
     ui.multiplier.appendChild(small);
 
     ui.multiplierBar.style.width =
@@ -168,10 +170,7 @@
   }
 
   function stopClock() {
-    if (timerId) {
-      clearInterval(timerId);
-    }
-
+    if (timerId) clearInterval(timerId);
     timerId = null;
   }
 
@@ -182,6 +181,7 @@
     deadline = Date.now() + GAME_SECONDS * 1000;
 
     updateClock();
+
     timerId = setInterval(updateClock, 50);
   }
 
@@ -193,7 +193,7 @@
     activeSuggestion = -1;
   }
 
-  // Search the entire database, not just the current film's cast.
+  // Autocomplete searches the entire film database.
   function renderSuggestions() {
     const query = normalize(ui.input.value);
 
@@ -268,7 +268,8 @@
     }
 
     if (
-      ['mainstream', 'commercial', 'studio'].includes(value)
+      ['mainstream', 'commercial', 'studio']
+        .includes(value)
     ) {
       return 'mainstream';
     }
@@ -276,7 +277,11 @@
     return 'unclassified';
   }
 
+  // FILTER: Filipino feature films from 1970 onwards.
+  // Only movies are accepted. TV shows, series, episodes,
+  // television movies, and shorts are excluded.
   function isEligibleFeature(film) {
+    const source = normalize(film.source || 'movie');
     const type = normalize(film.type || 'movie');
 
     const runtime = Number(
@@ -286,29 +291,43 @@
       0
     );
 
-    const shortType =
-      /short|tv episode|episode|series|series episode/.test(type);
+    const year = Number(film.year || 0);
 
-    if (shortType) return false;
-    if (runtime > 0 && runtime < 60) return false;
+    // Explicitly reject TV-related sources and types.
+    const isTv =
+      /\b(tv|television|series|episode|show)\b/.test(source) ||
+      /\b(tv|television|series|episode|show)\b/.test(type);
+
+    // Only accept movie records.
+    const isMovie =
+      source === 'movie' &&
+      type === 'movie';
+
+    if (!isMovie) return false;
+    if (isTv) return false;
+
+    // 1970 is included.
+    if (!year || year < 1970) return false;
+
+    // Exclude shorts and films with missing runtime.
+    // Must be strictly greater than 60 minutes.
+    if (!runtime || runtime <= 60) return false;
 
     return true;
   }
 
   function chooseWeightedFilm(available) {
     const mainstream = available.filter(
-      film => film.category === 'mainstream'
+      f => f.category === 'mainstream'
     );
 
     const independent = available.filter(
-      film => film.category === 'independent'
+      f => f.category === 'independent'
     );
 
-    const classified =
-      mainstream.length + independent.length;
+    const classified = mainstream.length + independent.length;
 
-    // If categories have not yet been added to films.json,
-    // keep the database playable.
+    // If categories are not available, use the full eligible pool.
     if (!classified) {
       setFeedback(
         'Database categories not set yet; using all available films.',
@@ -327,6 +346,7 @@
       ? mainstream
       : independent;
 
+    // Fallback if one category has no available films.
     if (!chosenPool.length) {
       chosenPool = chooseMainstream
         ? independent
@@ -351,12 +371,11 @@
 
     if (!selected) return null;
 
-    pool = pool.filter(film => {
-      return !(
-        film.id === selected.id &&
-        film.source === selected.source
-      );
-    });
+    // Remove selected film so it cannot repeat
+    // until the entire pool has been exhausted.
+    pool = pool.filter(f =>
+      !(f.id === selected.id && f.source === selected.source)
+    );
 
     return selected;
   }
@@ -388,9 +407,7 @@
     hideSuggestions();
     startClock();
 
-    ui.input.focus({
-      preventScroll: true
-    });
+    ui.input.focus({ preventScroll: true });
   }
 
   function startGame() {
@@ -482,7 +499,6 @@
         'Choose an actor from the suggestions first.',
         'bad'
       );
-
       return;
     }
 
@@ -551,9 +567,9 @@
       });
     });
 
-    return [...people.values()].sort((a, b) => {
-      return a.name.localeCompare(b.name);
-    });
+    return [...people.values()].sort((a, b) =>
+      a.name.localeCompare(b.name)
+    );
   }
 
   async function loadDatabase() {
@@ -583,10 +599,16 @@
       films = (source || [])
         .map(film => ({
           id: String(film.id),
-          source: film.source || 'movie',
-          title: String(film.title || '').trim(),
+
+          source: normalize(film.source || 'movie'),
+
+          title: String(
+            film.title || ''
+          ).trim(),
+
           year: Number(film.year) || null,
-          type: film.type || 'movie',
+
+          type: normalize(film.type || 'movie'),
 
           runtime: Number(
             film.runtime ||
@@ -606,18 +628,16 @@
               name: String(person.name).trim()
             }))
         }))
-        .filter(film => {
-          return (
-            film.title &&
-            film.cast.length > 0 &&
-            film.year &&
-            isEligibleFeature(film)
-          );
-        });
+        .filter(film =>
+          film.title &&
+          film.cast.length > 0 &&
+          film.year &&
+          isEligibleFeature(film)
+        );
 
       if (!films.length) {
         throw new Error(
-          'No eligible feature films with cast members were found in data/films.json.'
+          'No eligible feature films from 1970 onwards with cast members were found in data/films.json. Check that your JSON contains source, type, year, runtime, and cast.'
         );
       }
 
@@ -643,7 +663,7 @@
       }
 
       console.info(
-        `HulaWho loaded ${films.length} films and ${allCast.length} unique cast members. ${classifiedCount} films have category labels.`
+        `HulaWho loaded ${films.length} eligible films from 1970 onwards and ${allCast.length} unique cast members. ${classifiedCount} films have category labels.`
       );
 
     } catch (error) {
@@ -664,7 +684,8 @@
     }
   }
 
-  // Button events
+  // BUTTON EVENTS
+
   ui.start.addEventListener('click', startGame);
 
   ui.quit.addEventListener('click', () => {
@@ -683,17 +704,14 @@
     showScreen('intro');
   });
 
-  // Game events
   ui.form.addEventListener('submit', submitAnswer);
+
   ui.pass.addEventListener('click', passQuestion);
+
   ui.input.addEventListener('input', renderSuggestions);
 
-  // Keyboard navigation for autocomplete
   ui.input.addEventListener('keydown', event => {
-    if (
-      event.key === 'ArrowDown' &&
-      suggestionItems.length
-    ) {
+    if (event.key === 'ArrowDown' && suggestionItems.length) {
       event.preventDefault();
 
       activeSuggestion = Math.min(
@@ -701,8 +719,8 @@
         suggestionItems.length - 1
       );
 
-      [...ui.suggestions.children].forEach((element, index) => {
-        element.classList.toggle(
+      [...ui.suggestions.children].forEach((el, index) => {
+        el.classList.toggle(
           'active',
           index === activeSuggestion
         );
@@ -719,8 +737,8 @@
         0
       );
 
-      [...ui.suggestions.children].forEach((element, index) => {
-        element.classList.toggle(
+      [...ui.suggestions.children].forEach((el, index) => {
+        el.classList.toggle(
           'active',
           index === activeSuggestion
         );
@@ -755,7 +773,7 @@
     }
   });
 
-  // Load the film database.
+  // LOAD DATABASE
   loadDatabase();
 
 })();
