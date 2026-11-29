@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
   <meta name="description" content="HulaWho? — Guess a cast member from Filipino films.">
-  <title>HulaWho? — Filipino Film Edition</title>
+  <title>HulaWho? A Filipino CastMaster</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,31 +16,25 @@
     <main>
       <section id="introScreen" class="intro-screen">
         <div class="intro-copy">
-          <p class="intro-description">One film. One cast member. Ten seconds. Keep going until you collect three strikes.</p>
+          <h1 class="home-title">HULA <em>WHO?</em></h1>
+          <p class="intro-description">One film, one cast member. 10 seconds. Keep going until three strikes.</p>
           <button id="startButton" class="button button-primary button-large">START SURVIVING</button>
-          <p class="small-note">No time to hesitate. Trust your movie knowledge.</p>
-        </div>
-        <div class="intro-art" aria-hidden="true">
-          <div class="orbit"></div><div class="orbit orbit-two"></div>
-          <div class="poster-stack poster-back"><small>FILIPINO FILM</small><strong>?</strong></div>
-          <div class="poster-stack poster-front"><small>THE GAME STARTS NOW</small><strong>HULA<br>WHO?</strong></div>
-          <div class="intro-stamp"><small>3 STRIKES<br>YOU'RE OUT</small></div>
         </div>
         <div class="rules-strip">
-          <div><strong>01</strong><span>IDENTIFY A CAST MEMBER</span></div>
-          <div><strong>02</strong><span>BEAT THE 10-SECOND CLOCK</span></div>
-          <div><strong>03</strong><span>AVOID THREE STRIKES</span></div>
+          <div><strong>01</strong><span>Name a cast member from a film flashed</span></div>
+          <div><strong>02</strong><span>Multipliers will be given for the first 5 seconds. Only 10 seconds to answer</span></div>
+          <div><strong>03</strong><span>Avoid 3 strikes. A pass is considered a strike</span></div>
         </div>
       </section>
 
       <section id="gameScreen" class="game-screen hidden" aria-live="polite">
         <div class="game-heading">
-          <div><p class="eyebrow">THE CAST CHALLENGE</p><h2>NAME THE <em>CAST.</em></h2></div>
+          <h2>NAME THE <em>CAST.</em></h2></div>
           <button id="quitButton" class="text-button">QUIT GAME ×</button>
         </div>
         <div class="scoreboard">
           <div class="stat-block"><span class="stat-label">TOTAL SCORE</span><strong id="scoreValue">0</strong></div>
-          <div class="stat-block round-stat"><span class="stat-label">FILMS SURVIVED</span><strong id="roundValue">0</strong></div>
+          <div class="stat-block round-stat"><span class="stat-label">FILMS ANSWERED</span><strong id="roundValue">0</strong></div>
           <div class="strikes-block"><span class="stat-label">STRIKES</span><div id="strikeIcons" class="strike-icons"><span>×</span><span>×</span><span>×</span></div></div>
         </div>
 
